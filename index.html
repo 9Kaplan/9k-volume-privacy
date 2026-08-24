@@ -64,92 +64,273 @@
 </head>
 <body>
     <h1>Privacy Policy - 9K Volume</h1>
-    <p><strong>Last Updated:</strong> April 27, 2026</p>
+    <p><strong>Last Updated:</strong> August 24, 2026</p>
 
     <div class="section">
         <h2>1. Overview</h2>
-        <p>9K Volume is a Chrome extension that adjusts tab audio with local Web Audio processing. This policy explains what the extension accesses, what it stores, and what it does not collect.</p>
-        <p><strong>Core principle:</strong> audio processing happens locally in your browser. We do not collect, sell, or transmit your personal data or your tab audio to external servers.</p>
-    </div>
 
-    <div class="section">
-        <h2>2. Permissions We Use</h2>
-        <ul>
-            <li><strong>tabCapture:</strong> Captures audio from the current tab so the extension can apply volume, EQ, balance, and spatial processing.</li>
-            <li><strong>activeTab:</strong> Lets the extension act on the tab you intentionally open the extension on.</li>
-            <li><strong>storage:</strong> Saves your extension settings locally in your browser profile.</li>
-            <li><strong>offscreen:</strong> Runs the audio engine in an offscreen document while processing is active.</li>
-            <li><strong>alarms:</strong> Used to periodically verify that the local audio engine is still responding when processing is active.</li>
-        </ul>
+        <p>
+            9K Volume is a browser extension whose single purpose is to let users
+            boost and fine-tune audio from browser tabs using local volume,
+            equalization, balance, spatial, and related sound-processing controls.
+        </p>
+
+        <p>
+            Audio processing is performed locally on the user's device.
+            9K Volume does not record tab audio or send tab audio to external servers,
+            analytics services, advertising services, or cloud processing services.
+        </p>
+
         <div class="highlight">
-            <strong>Important:</strong> the extension processes tab audio in real time, but it does not record it, upload it, or send it to any analytics or cloud service.
+            <strong>Core privacy principle:</strong>
+            your tab audio is processed in real time on your device and is not
+            recorded, uploaded, sold, or shared.
         </div>
     </div>
 
     <div class="section">
-        <h2>3. Data We Store</h2>
-        <p>The extension stores settings locally with <code>chrome.storage.local</code>. Examples include:</p>
+        <h2>2. Permissions We Use</h2>
+
         <ul>
-            <li>Volume level and on/off state</li>
-            <li>Theme selection</li>
-            <li>Tone and 5-band EQ values</li>
-            <li>Balance / pan setting</li>
-            <li>Feature toggles such as Spatial 3D, Night Filter, Comfort Filter, Dynamic EQ, Vocal Focus, Phantom Sub-Bass, Peak Limiter, Fade-In, Crossfeed, and Exciter</li>
-            <li>Interface preferences such as Advanced Settings visibility and Power Off mode</li>
-            <li>Per-tab configuration saved for tabs where you use the extension</li>
+            <li>
+                <strong>activeTab:</strong>
+                Allows 9K Volume to interact with the active tab after the user
+                intentionally invokes the extension.
+            </li>
+
+            <li>
+                <strong>storage:</strong>
+                Stores extension settings locally, such as volume, EQ and Studio
+                controls, profiles, theme, power preferences, and user-selected
+                site-specific preferences.
+            </li>
+
+            <li>
+                <strong>tabCapture:</strong>
+                Used when tab-level audio processing is required. Captured tab audio
+                is processed locally in real time and is not recorded or uploaded.
+            </li>
+
+            <li>
+                <strong>offscreen:</strong>
+                Hosts the local Web Audio processing engine during tab-capture
+                sessions so processing can continue after the popup is closed.
+            </li>
+
+            <li>
+                <strong>alarms:</strong>
+                Supports local audio-session lifecycle and recovery checks when
+                required. It is not used for analytics, tracking, or advertising.
+            </li>
+
+            <li>
+                <strong>scripting:</strong>
+                Allows packaged 9K Volume code to run in webpages and frames when
+                required for local media processing and fullscreen coordination.
+                9K Volume does not download or execute remote code.
+            </li>
+
+            <li>
+                <strong>Host permissions:</strong>
+                Allow 9K Volume to provide its audio controls on websites where the
+                user chooses to use the extension, including media embedded inside
+                frames. These permissions are used only for the extension's audio
+                processing and related compatibility functionality.
+            </li>
         </ul>
-        <p><strong>What we do not store:</strong> audio recordings, browsing history, account information, personal identifiers, analytics events, or crash telemetry.</p>
     </div>
 
     <div class="section">
-        <h2>4. How Audio Is Handled</h2>
+        <h2>3. Website Content and Audio</h2>
+
+        <p>
+            To provide its audio controls, 9K Volume may access and process media
+            associated with the webpage where the user activates the extension.
+        </p>
+
         <ul>
-            <li>When you enable processing, the extension captures audio from the current tab.</li>
-            <li>The audio is processed locally through the browser's Web Audio API.</li>
-            <li>The processed signal is played back through your device speakers or headphones.</li>
-            <li>When Power Off is used while a tab is already being processed, capture may stay active in pass-through mode so the tab's normal audio can continue without being muted. In pass-through mode, no effects are applied and no audio data is recorded, stored, uploaded, or persisted.</li>
+            <li>
+                Supported page media may be processed locally through the browser's
+                Web Audio APIs.
+            </li>
+
+            <li>
+                When tab-level processing is required, the browser's tab-capture
+                capability may be used to process the tab's audio locally.
+            </li>
+
+            <li>
+                Audio samples are used only for real-time audio processing and the
+                extension's local visualizer.
+            </li>
+
+            <li>
+                Tab audio is not recorded, saved as an audio file, uploaded, sold,
+                or transmitted to 9K Studio or third parties.
+            </li>
         </ul>
     </div>
 
     <div class="section">
-        <h2>5. Data Sharing</h2>
-        <p>We do not:</p>
+        <h2>4. Information Stored Locally</h2>
+
+        <p>
+            9K Volume uses Chrome's extension storage to remember settings selected
+            by the user. Depending on the features you use, locally stored data may
+            include:
+        </p>
+
         <ul>
-            <li>Send data to external servers</li>
-            <li>Use analytics, tracking pixels, or advertising SDKs</li>
-            <li>Share settings or audio data with third parties</li>
-            <li>Sell or monetize personal data</li>
+            <li>Volume level and extension state</li>
+            <li>Equalizer and Studio settings</li>
+            <li>Balance and other audio-control settings</li>
+            <li>Saved audio profiles</li>
+            <li>Theme and interface preferences</li>
+            <li>Power preferences</li>
+            <li>User-selected site-specific preferences or disabled-site entries</li>
         </ul>
+
+        <p>
+            If a site-specific feature is used, the relevant website hostname or
+            domain may be stored locally together with that preference. 9K Volume
+            does not use this information to create a browsing-history profile and
+            does not transmit it to our servers.
+        </p>
+
+        <p>
+            Locally stored settings remain in the browser profile until they are
+            reset, cleared, or the extension is uninstalled, subject to the browser's
+            own storage behavior.
+        </p>
     </div>
 
     <div class="section">
-        <h2>6. Your Control</h2>
+        <h2>5. Information We Do Not Collect</h2>
+
+        <p>9K Volume does not operate an analytics or user-data backend.</p>
+
+        <p>We do not collect or transmit:</p>
+
         <ul>
-            <li>You can change or reset settings directly in the extension UI.</li>
-            <li>You can stop effects at any time by turning the extension off. If pass-through capture remains active for uninterrupted playback, closing the tab, ending playback, or disabling/uninstalling the extension stops that capture session.</li>
-            <li>You can remove stored settings by uninstalling the extension or clearing extension data in Chrome.</li>
+            <li>Audio recordings</li>
+            <li>Account credentials or passwords</li>
+            <li>Names, email addresses, or other personal identifiers through the extension</li>
+            <li>Financial or payment information</li>
+            <li>Health information</li>
+            <li>Personal communications</li>
+            <li>Location information</li>
+            <li>Advertising identifiers</li>
+            <li>Analytics events or behavioral telemetry</li>
+            <li>Crash telemetry</li>
         </ul>
     </div>
 
     <div class="section">
-        <h2>7. Security</h2>
-        <p>Because settings stay in your local Chrome profile and audio is processed on-device, there is no central database of your extension activity. We recommend keeping Chrome and your operating system updated.</p>
+        <h2>6. Data Sharing and External Services</h2>
+
+        <p>9K Volume does not:</p>
+
+        <ul>
+            <li>Sell user data</li>
+            <li>Sell or share tab audio</li>
+            <li>Send tab audio to external processing servers</li>
+            <li>Use advertising SDKs or tracking pixels</li>
+            <li>Use user data for personalized advertising</li>
+            <li>Transfer user data for unrelated purposes</li>
+            <li>Use remote code for extension functionality</li>
+        </ul>
     </div>
 
     <div class="section">
-        <h2>8. Changes to This Policy</h2>
-        <p>If this policy changes, the date at the top of this page will be updated to reflect the new version.</p>
+        <h2>7. Your Control</h2>
+
+        <ul>
+            <li>
+                Audio processing begins only through the extension's user-facing
+                functionality.
+            </li>
+
+            <li>
+                You can change audio and extension settings at any time through the
+                9K Volume interface.
+            </li>
+
+            <li>
+                Power Off stops the extension's active audio-processing session and
+                returns the tab to its normal audio state.
+            </li>
+
+            <li>
+                You can remove locally stored extension settings by using available
+                reset controls, clearing extension storage, or uninstalling
+                9K Volume.
+            </li>
+        </ul>
     </div>
 
     <div class="section">
-        <h2>9. Contact</h2>
-        <p>Questions about this policy can be sent to <strong>contact@9kstudio.com</strong>.</p>
+        <h2>8. Security</h2>
+
+        <p>
+            9K Volume is designed to process audio and store its settings locally
+            within the browser environment. The extension does not maintain a
+            central database containing users' tab audio or extension activity.
+        </p>
+
+        <p>
+            We recommend keeping your browser and operating system updated to
+            receive current security fixes.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>9. Chrome Web Store Limited Use</h2>
+
+        <p>
+            9K Volume's use of information received from Chrome APIs complies with
+            the Chrome Web Store User Data Policy, including the Limited Use
+            requirements.
+        </p>
+
+        <p>
+            Information accessed through Chrome APIs is used only to provide or
+            improve 9K Volume's user-facing audio-control functionality and is not
+            used for advertising, creditworthiness, or unrelated purposes.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>10. Changes to This Policy</h2>
+
+        <p>
+            If this Privacy Policy is updated, the "Last Updated" date at the top of
+            this page will be changed to reflect the current version.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>11. Contact</h2>
+
+        <p>
+            Questions about this Privacy Policy can be sent to
+            <strong>contact@9kstudio.com</strong>.
+        </p>
     </div>
 
     <div class="section" style="background: #eef6ff; border-left: 4px solid #2563eb;">
         <h2>Summary</h2>
-        <p><strong>Your audio stays on your device, and your settings stay in your browser profile.</strong></p>
-        <p>9K Volume does not collect personal data or send your tab audio anywhere.</p>
+
+        <p>
+            <strong>
+                9K Volume processes tab audio locally and does not record or upload it.
+            </strong>
+        </p>
+
+        <p>
+            Extension preferences, including user-selected site-specific settings,
+            are stored locally in the browser and are not sold or sent to an
+            advertising or analytics service.
+        </p>
     </div>
 </body>
 </html>
